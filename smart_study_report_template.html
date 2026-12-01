@@ -62,19 +62,11 @@
   <p>Here is a video of your drop jump:</p>
   <div class="videos" id="vid-drop"></div>
 
-  <p>There are several common performance measures for the drop jump.</p>
+  <p>The most common performance measure for the drop jump follows</p>
 
   <h3>Jump height</h3>
-  <p>Your jump height for the right and left leg jumps, compared to other participants in the study:</p>
+  <p>Your jump height for the right and left leg jumps:</p>
   <div class="metric" id="m-jump"></div>
-
-  <h3>Ground contact time</h3>
-  <p>Next is the amount of time you are in contact with the ground:</p>
-  <div class="metric" id="m-gct"></div>
-
-  <h3>Reactive Strength Index (RSI)</h3>
-  <p>These two measures are commonly combined into the Reactive Strength Index (RSI). RSI is your jump height divided by your ground contact time, so it rewards jumping high while spending as little time on the ground as possible.</p>
-  <div class="metric" id="m-rsi"></div>
 
   <h2>Run Cut</h2>
   <p>A run cut measures your ability to quickly change direction, a skill needed in many sports.</p>
@@ -84,7 +76,7 @@
   <p>A key performance measure on the run cut is how quickly you complete the task. Below is your time from starting the task to finishing the three steps in the cut:</p>
   <div class="metric" id="m-cut"></div>
 
-  <footer>Shaded band = study norm (mean ± 1 SD); black line = study mean. Videos are OpenSim renderings of your own movement. In a PDF, videos appear as still images from the poster frame.</footer>
+  <footer>Videos are OpenSim renderings of your own movement. In a PDF, videos appear as still images from the poster frame.</footer>
 </main>
 
 <script>
@@ -155,8 +147,6 @@ function metric(id, m){
     `<p class="key">Study mean: ${m.R.mean.toFixed(m.dec)} ${m.unit} (${m.higher ? "higher" : "lower"} is better) &middot; <code>${m.key}</code></p>`;
 }
 metric("m-jump", DATA.metrics.jump);
-metric("m-gct", DATA.metrics.gct);
-metric("m-rsi", DATA.metrics.rsi);
 metric("m-cut", DATA.metrics.cut);
 </script>
 </body>
