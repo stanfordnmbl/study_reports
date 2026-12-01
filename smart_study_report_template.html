@@ -133,7 +133,6 @@ function metric(id, m){
     const bandL = pct(d.mean - d.sd), bandW = pct(d.mean + d.sd) - bandL;
     return `<div class="row"><b style="color:${color}">${side}</b>
       <div class="track" role="img" aria-label="${side} ${m.title}: ${d.v.toFixed(m.dec)} ${m.unit}; study mean ${d.mean.toFixed(m.dec)}">
-        <div class="band" style="left:${bandL}%;width:${bandW}%"></div>
         <div class="bar" style="width:${pct(d.v)}%;background:${color}"></div>
         </div>
       <div class="val">${d.v.toFixed(m.dec)} ${m.unit}</div></div>`;
