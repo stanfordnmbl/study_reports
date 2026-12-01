@@ -27,7 +27,4 @@ metrics:
     file: metrics/exploratory_sldj.csv
     columnLabels:
       - jump_height_from_takeoff_m
-      - ground_contact_time_s
-      - rsi_from_takeoff
-
  
