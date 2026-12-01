@@ -92,10 +92,6 @@ const DATA = {
   metrics: {
     jump: {title:"Jump height", unit:"m", key:"jump_height_from_takeoff_m", dec:2, higher:true,
            R:{v:{{right.jump_height_from_takeoff_m}}, mean:0.24, sd:0.05}, L:{v:{{left.jump_height_from_takeoff_m}}, mean:0.24, sd:0.05}},
-    gct:  {title:"Ground contact time", unit:"s", key:"ground_contact_time_s", dec:2, higher:false,
-           R:{v:{{right.ground_contact_time_s}}, mean:0.28, sd:0.04}, L:{v:{{left.ground_contact_time_s}}, mean:0.28, sd:0.04}},
-    rsi:  {title:"RSI", unit:"m/s", key:"rsi_from_takeoff", dec:2, higher:true,
-           R:{v:{{right.rsi_from_takeoff}}, mean:0.88, sd:0.20}, L:{v:{{left.rsi_from_takeoff}}, mean:0.88, sd:0.20}},
     cut:  {title:"Run cut time", unit:"s", key:"cut_time_s", dec:2, higher:false,
            R:{v:1.62, mean:1.55, sd:0.12}, L:{v:1.49, mean:1.55, sd:0.12}}
   }
@@ -139,12 +135,12 @@ function metric(id, m){
       <div class="track" role="img" aria-label="${side} ${m.title}: ${d.v.toFixed(m.dec)} ${m.unit}; study mean ${d.mean.toFixed(m.dec)}">
         <div class="band" style="left:${bandL}%;width:${bandW}%"></div>
         <div class="bar" style="width:${pct(d.v)}%;background:${color}"></div>
-        <div class="nm" style="left:${pct(d.mean)}%"></div></div>
+        </div>
       <div class="val">${d.v.toFixed(m.dec)} ${m.unit}</div></div>`;
   };
   document.getElementById(id).innerHTML =
     row("Right", m.R, "var(--right)") + row("Left", m.L, "var(--left)") +
-    `<p class="key">Study mean: ${m.R.mean.toFixed(m.dec)} ${m.unit} (${m.higher ? "higher" : "lower"} is better) &middot; <code>${m.key}</code></p>`;
+    `<p class="key"> (${m.higher ? "higher" : "lower"} is better) &middot; <code>${m.key}</code></p>`;
 }
 metric("m-jump", DATA.metrics.jump);
 metric("m-cut", DATA.metrics.cut);
